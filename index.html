@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSmart AI - Waste Management</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden; /* Prevents scrollbars during transition */
+        }
+
+        /* --- LOGIN PAGE STYLES --- */
+        #login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            width: 350px;
+            padding: 40px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-box h2 { color: #2c3e50; margin-bottom: 20px; }
+
+        input {
+            margin: 10px 0;
+            height: 45px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #3498db; }
+
+        .login-btn {
+            height: 45px;
+            margin-top: 15px;
+            background-color: #3498db;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        /* --- DASHBOARD STYLES (Hidden by default) --- */
+        #dashboard-page {
+            display: none; /* Hidden until login */
+            height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            height: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 { color: #2ecc71; margin-bottom: 40px; font-size: 22px; }
+
+        .sidebar ul { list-style: none; }
+
+        .sidebar li {
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar li.active, .sidebar li:hover {
+            background: #34495e;
+            color: #2ecc71;
+        }
+
+        /* Main Content Area */
+        .content {
+            flex: 1;
+            padding: 40px;
+            background-color: #f4f7f6;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .status-online { color: #2ecc71; font-weight: bold; }
+
+        /* Cards Section */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .card.alert { border-top: 5px solid #e74c3c; }
+
+        .number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 10px;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+
+        th, td { text-align: left; padding: 18px; border-bottom: 1px solid #eee; }
+
+        th { background-color: #f8f9fa; color: #7f8c8d; text-transform: uppercase; font-size: 12px; }
+
+        /* Progress Bars & Badges */
+        .progress-bar {
+            background: #eee;
+            border-radius: 10px;
+            width: 100px;
+            height: 8px;
+            display: inline-block;
+            margin-right: 10px;
+            overflow: hidden;
+        }
+
+        .fill { height: 100%; }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .success { background: #d4edda; color: #155724; }
+        .warning { background: #fff3cd; color: #856404; }
+        .danger { background: #f8d7da; color: #721c24; }
+
+    </style>
+</head>
+<body>
+
+    <div id="login-page">
+        <div class="login-box">
+            <h2>EcoSmart Login</h2>
+            <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 20px;">Waste Monitoring Portal</p>
+            <input type="email" id="emailInput" placeholder="Email Address">
+            <input type="password" id="passInput" placeholder="Password">
+            <button class="login-btn" onclick="handleLogin()">Login to Dashboard</button>
+        </div>
+    </div>
+
+    <div id="dashboard-page">
+        <div class="dashboard-container">
+            <nav class="sidebar">
+                <h2>EcoSmart AI</h2>
+                <ul>
+                    <li class="active">Dashboard</li>
+                    <li>Bin Map</li>
+                    <li>Analytics</li>
+                    <li onclick="location.reload()">Logout</li>
+                </ul>
+            </nav>
+
+            <main class="content">
+                <header>
+                    <div>
+                        <h1>Waste Monitoring System</h1>
+                        <p>Welcome back, Administrator</p>
+                    </div>
+                    <span class="status-online">â System Online</span>
+                </header>
+
+                <section class="cards">
+                    <div class="card">
+                        <h3>Total Bins</h3>
+                        <p class="number">24</p>
+                    </div>
+                    <div class="card alert">
+                        <h3>Full Bins</h3>
+                        <p class="number">3</p>
+                    </div>
+                    <div class="card">
+                        <h3>Routes Active</h3>
+                        <p class="number">5</p>
+                    </div>
+                </section>
+
+                <section class="table-section">
+                    <h2>Live Bin Status</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bin ID</th>
+                                <th>Location</th>
+                                <th>Fill Level</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#BIN-101</td>
+                                <td>Main Entrance</td>
+                                <td><div class="progress-bar"><div class="fill" style="width: 85%; background: #e74c3c;"></div></div> 85%</td>
+                                <td><span class="badge danger">CRITICAL</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BIN-102</td>
+                                <td>Block A - Parking</td>
+                                <td><div class="progress-bar"><div class="fill" style="width: 40%; background: #2ecc71;"></div></div> 40%</td>
+                                <td><span class="badge success">STABLE</span></td>
+                            </tr>
+                            <tr>
+                                <td>#BIN-103</td>
+                                <td>Food Court</td>
+                                <td><div class="progress-bar"><div class="fill" style="width: 65%; background: #f1c40f;"></div></div> 65%</td>
+                                <td><span class="badge warning">WARNING</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const email = document.getElementById('emailInput').value;
+            const pass = document.getElementById('passInput').value;
+
+            // Simple check: In a real app, you'd verify this with a database
+            if (email !== "" && pass !== "") {
+                // Hide Login, Show Dashboard
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('dashboard-page').style.display = 'block';
+            } else {
+                alert("Please enter both email and password.");
+            }
+        }
+    </script>
+
+</body>
+</html>
